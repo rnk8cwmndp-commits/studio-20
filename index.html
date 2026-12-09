@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>인물중심 스튜디오 20곳 비교표</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F3EDE3;
+    --border: #E5DDD0;
+    --text: #25201B;
+    --text-muted: #786D62;
+    --accent: #8B6943;
+    --accent-soft: #F0E6D8;
+    --accent-text: #FFFFFF;
+    --badge-total: #2E5A44;
+    --badge-total-bg: #E7F1EB;
+    --badge-non: #5C5248;
+    --badge-non-bg: #EFEAE2;
+    --badge-film: #7A4B3A;
+    --badge-film-bg: #F6E9E4;
+    --fav: #D98A2B;
+    --shadow: 0 2px 10px rgba(37, 32, 27, 0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151311;
+      --surface: #1E1B18;
+      --surface-2: #282420;
+      --border: #36302A;
+      --text: #F2ECE4;
+      --text-muted: #A3988C;
+      --accent: #C7A072;
+      --accent-soft: #33291F;
+      --accent-text: #151311;
+      --badge-total: #8CD3AC;
+      --badge-total-bg: #1E3328;
+      --badge-non: #C5BBAE;
+      --badge-non-bg: #2B2722;
+      --badge-film: #E3A793;
+      --badge-film-bg: #36241E;
+      --fav: #F0A84B;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .title-wrap .sub {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .stat-pill.fav-pill {
+    background: var(--accent-soft);
+    color: var(--accent);
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .stat-pill.fav-pill.active {
+    border-color: var(--accent);
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .search-sort {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    outline: none;
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+  }
+
+  select.sort-select {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .view-toggle {
+    display: inline-flex;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .view-toggle button {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .view-toggle button.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .filter-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .filter-strip::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .chip.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Table View */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 980px;
+    font-size: 13px;
+  }
+
+  thead th {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 12px;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface-2); }
+
+  td {
+    padding: 11px 12px;
+    vertical-align: top;
+  }
+
+  th.sticky-col, td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    min-width: 146px;
+    max-width: 175px;
+  }
+
+  thead th.sticky-col {
+    background: var(--surface-2);
+    z-index: 3;
+  }
+
+  tbody tr:hover td.sticky-col {
+    background: var(--surface-2);
+  }
+
+  .studio-cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .fav-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1.2;
+    color: var(--border);
+    flex-shrink: 0;
+  }
+  .fav-btn.on { color: var(--fav); }
+
+  .studio-name {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 13.5px;
+  }
+  .studio-eng {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .insta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .insta-link:hover {
+    text-decoration: underline;
+  }
+
+  .price-main {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .price-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .badge-total { background: var(--badge-total-bg); color: var(--badge-total); }
+  .badge-non { background: var(--badge-non-bg); color: var(--badge-non); }
+  .badge-film { background: var(--badge-film-bg); color: var(--badge-film); }
+
+  .status-dot {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin-top: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Card View */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 680px) {
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .cards-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .s-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .s-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .s-card-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .s-card-price {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .s-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .s-card-rows {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 10px;
+    font-size: 12.5px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .s-card-rows .k { color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+  .s-card-rows .v { color: var(--text); }
+
+  .empty {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 50;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; padding: 20px; }
+  }
+
+  .modal {
+    background: var(--surface);
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    border-radius: 18px 18px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  @media (min-width: 640px) {
+    .modal { border-radius: 18px; padding-bottom: 0; }
+  }
+
+  .modal-head {
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .modal-head h2 { margin: 0; font-size: 18px; }
+  .modal-close {
+    background: var(--surface-2);
+    border: none;
+    color: var(--text);
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .modal-body {
+    padding: 16px 18px 22px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 13.5px;
+  }
+
+  .detail-box {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .detail-row {
+    display: flex;
+    gap: 10px;
+  }
+  .detail-row .dk {
+    width: 72px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  .detail-row .dv { flex: 1; }
+
+  .status-picker {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .status-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .status-btn.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  textarea.note-input {
+    width: 100%;
+    min-height: 74px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+  }
+
+  .hint-bar {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title-wrap">
+      <h1>인물중심 스튜디오 20곳 비교표</h1>
+      <p class="sub">감자신부 보석함 · 인스타 링크를 누르면 바로 열리고, 행을 누르면 세부 구성을 볼 수 있어요</p>
+    </div>
+    <div class="stats-row">
+      <span class="stat-pill" id="countPill">총 20곳</span>
+      <button type="button" class="stat-pill fav-pill" id="favFilterBtn">★ 찜한 곳 <span id="favCount">0</span></button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-sort">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="스튜디오명, 지역, 필름, 드론 등 검색...">
+      </div>
+      <select class="sort-select" id="sortSelect">
+        <option value="default">기본순</option>
+        <option value="priceAsc">낮은 가격순</option>
+        <option value="priceDesc">높은 가격순</option>
+        <option value="timeDesc">촬영시간 긴 순</option>
+      </select>
+      <div class="view-toggle">
+        <button type="button" id="btnTable" class="active">표</button>
+        <button type="button" id="btnCards">카드</button>
+      </div>
+    </div>
+
+    <div class="filter-strip" id="regionFilters">
+      <button type="button" class="chip active" data-region="all">전체 지역</button>
+      <button type="button" class="chip" data-region="서울">서울</button>
+      <button type="button" class="chip" data-region="인천">인천</button>
+      <button type="button" class="chip" data-region="대구">대구</button>
+      <button type="button" class="chip" data-region="지방기타">강릉·제주·청주</button>
+    </div>
+
+    <div class="filter-strip" id="typeFilters">
+      <button type="button" class="chip active" data-type="all">전체 형태</button>
+      <button type="button" class="chip" data-type="토탈">토탈·드레스포함</button>
+      <button type="button" class="chip" data-type="비토탈">비토탈</button>
+      <button type="button" class="chip" data-type="야외">야외·로드 포함</button>
+      <button type="button" class="chip" data-type="필름영상">필름·캠코더·드론</button>
+    </div>
+  </div>
+
+  <div class="hint-bar" id="hintBar">표는 좌우로 밀어서 비교할 수 있어요 (스튜디오명 고정)</div>
+
+  <div id="emptyState" class="empty" style="display:none;">조건에 맞는 스튜디오가 없어요. 필터를 바꿔 보세요.</div>
+  <div id="tableWrap" class="table-wrap">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th class="sticky-col">스튜디오</th>
+            <th>인스타</th>
+            <th>형태</th>
+            <th>견적</th>
+            <th>시간</th>
+            <th>의상</th>
+            <th>원본·보정</th>
+            <th>앨범·액자·특전</th>
+            <th>분위기·특징</th>
+          </tr>
+        </thead>
+        <tbody id="studioTbody">
+        <tr data-id="01">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="01" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">01. 소르아</div>
+                <div class="studio-eng">서울(청담)</div>
+                <div class="status-dot" data-status-badge="01" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/sorra.wedding/" class="insta-link">@sorra.wedding ↗</a></td>
+          <td><span class="badge badge-non">비토탈</span></td>
+          <td>
+            <div class="price-main">205~235만 원</div>
+            <div class="price-sub">액자형 205만 / 앨범형 235만 (정찰제)</div>
+          </td>
+          <td style="white-space:nowrap;">5시간</td>
+          <td>드레스 3벌 + 캐주얼 1벌(선택)</td>
+          <td>원본 전체(3일) / 리터칭 20컷(60일)</td>
+          <td>액자 1(205만) 또는 앨범 1(235만)</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">과한 대비 없이 은은하고 따뜻한 웜톤, 베일·플라워 연출이 고급스러운 정석 인물중심</td>
+        </tr>
+        <tr data-id="02">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="02" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">02. 코얼 스튜디오</div>
+                <div class="studio-eng">서울</div>
+                <div class="status-dot" data-status-badge="02" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/studio_cour/" class="insta-link">@studio_cour ↗</a></td>
+          <td><span class="badge badge-non">비토탈</span></td>
+          <td>
+            <div class="price-main">187만 원</div>
+            <div class="price-sub">187만 원 (VAT 포함)</div>
+          </td>
+          <td style="white-space:nowrap;">4시간</td>
+          <td>총 4벌</td>
+          <td>원본 전체 / 수정본 제공</td>
+          <td>20P 앨범 1권 + 20R 액자 1개</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">살롱드룬 계열, 단독주택 야외정원 + 모던 실내를 자연광으로 담는 내추럴 로맨틱</td>
+        </tr>
+        <tr data-id="03">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="03" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">03. 파누 스튜디오</div>
+                <div class="studio-eng">서울(청담)</div>
+                <div class="status-dot" data-status-badge="03" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/fanu.studio/" class="insta-link">@fanu.studio ↗</a></td>
+          <td><span class="badge badge-non">비토탈</span></td>
+          <td>
+            <div class="price-main">200~240만 원</div>
+            <div class="price-sub">디지털형 200만 / 앨범·액자형 240만</div>
+          </td>
+          <td style="white-space:nowrap;">5시간</td>
+          <td>드레스 3벌 + 캐주얼 1벌(선택)</td>
+          <td>원본 전체 / 리터칭 20컷</td>
+          <td>240만 상품 시 40×60 액자 + 20P 앨범</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">불필요한 소품 없이 정제되고 담백한 구도, 드레스 실루엣이 또렷한 클래식 톤</td>
+        </tr>
+        <tr data-id="04">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="04" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">04. 누노마 스튜디오</div>
+                <div class="studio-eng">대구</div>
+                <div class="status-dot" data-status-badge="04" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/noma.house/" class="insta-link">@noma.house ↗</a></td>
+          <td><span class="badge badge-total">토탈</span></td>
+          <td>
+            <div class="price-main">350~680만 원</div>
+            <div class="price-sub">동절기W 350 / H 480 / A 580 / B 680만</div>
+          </td>
+          <td style="white-space:nowrap;">5~12시간</td>
+          <td>드레스 2~4벌 + 캐주얼 1벌(H/A/B)</td>
+          <td>원본 전체 / 리터칭 20~30장</td>
+          <td>20P 앨범(H/A/B) + 아크릴 액자</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">노마하우스 프리미엄 라인, 차분하고 세련된 빈티지 대저택 화보 무드</td>
+        </tr>
+        <tr data-id="05">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="05" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">05. 모과</div>
+                <div class="studio-eng">서울</div>
+                <div class="status-dot" data-status-badge="05" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/mogwa.eu/" class="insta-link">@mogwa.eu ↗</a></td>
+          <td><span class="badge badge-film">비토탈(스냅)</span></td>
+          <td>
+            <div class="price-main">65~80만 원</div>
+            <div class="price-sub">ALL DAY 65만(오픈가, 정상 80만) / 기본 별도</div>
+          </td>
+          <td style="white-space:nowrap;">3.5~5.5시간</td>
+          <td>최대 2~3착장</td>
+          <td>원본(5일이내) / 컬러20~30 + 흑백20~30</td>
+          <td>와이드 폴라로이드 5~10장 + 캠코더(올데이)</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">스튜디오+야외 감성 스냅, 흑백 보정본이 컬러만큼 많고 빈티지 캠코더까지 포함</td>
+        </tr>
+        <tr data-id="06">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="06" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">06. 여름테</div>
+                <div class="studio-eng">인천</div>
+                <div class="status-dot" data-status-badge="06" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/yeoreumte/" class="insta-link">@yeoreumte ↗</a></td>
+          <td><span class="badge badge-total">준토탈</span></td>
+          <td>
+            <div class="price-main">152~175만 원</div>
+            <div class="price-sub">기본 152만 (스튜디오2h+3만, 헬퍼+20만)</div>
+          </td>
+          <td style="white-space:nowrap;">약 3시간</td>
+          <td>드레스 2벌 포함</td>
+          <td>원고 미기재(문의 필요)</td>
+          <td>부케 포함 (색상 선택)</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">인천에서 스튜디오 1h+야외 1곳을 헤메·드레스·부케 포함으로 편하게 찍는 실속형</td>
+        </tr>
+        <tr data-id="07">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="07" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">07. 유인서울</div>
+                <div class="studio-eng">서울 / 제주</div>
+                <div class="status-dot" data-status-badge="07" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/youin.seoul/" class="insta-link">@youin.seoul ↗</a></td>
+          <td><span class="badge badge-film">비토탈(스냅)</span></td>
+          <td>
+            <div class="price-main">80~100만 원</div>
+            <div class="price-sub">3시간 80만 / 5시간 100만 (유하 작가)</div>
+          </td>
+          <td style="white-space:nowrap;">3~5시간</td>
+          <td>제한 미기재</td>
+          <td>원본 1,000장+ / 보정 20~30장</td>
+          <td>필름 1롤(+10만), 빈티지디카(+10만)</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">억지 포즈 없이 편안한 현장 분위기로 자연스러운 웃음을 끌어내는 레트로 감성 스냅</td>
+        </tr>
+        <tr data-id="08">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="08" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">08. 비엔토 스튜디오</div>
+                <div class="studio-eng">강원 강릉</div>
+                <div class="status-dot" data-status-badge="08" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/vientostudio_in/" class="insta-link">@vientostudio_in ↗</a></td>
+          <td><span class="badge badge-film">비토탈</span></td>
+          <td>
+            <div class="price-main">125만 원</div>
+            <div class="price-sub">125만 원</div>
+          </td>
+          <td style="white-space:nowrap;">4시간</td>
+          <td>최대 3벌</td>
+          <td>원본 전체 / 셀렉 수정본 30장</td>
+          <td>드론 촬영 + 드론 시네마틱 영상 서비스</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">강릉 하늘·잔디·바다 색감을 맑게 담고 드론 시네마틱 영상까지 무료로 주는 스튜디오</td>
+        </tr>
+        <tr data-id="09">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="09" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">09. 프롬미노</div>
+                <div class="studio-eng">제주</div>
+                <div class="status-dot" data-status-badge="09" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/fromino.s" class="insta-link">@fromino.s ↗</a></td>
+          <td><span class="badge badge-non">비토탈/토탈선택</span></td>
+          <td>
+            <div class="price-main">80~130만+VAT</div>
+            <div class="price-sub">하프 80만+VAT / 풀 130만+VAT / 토탈 별도</div>
+          </td>
+          <td style="white-space:nowrap;">2~4시간</td>
+          <td>2~4벌 (장소별 1벌)</td>
+          <td>원본 전체 / 리터칭 15~30장</td>
+          <td>토탈 선택 시 헤메·드레스2·수트1·부케</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">스튜디오 1곳+야외 1~3곳 조합으로 제주 변덕스러운 날씨에도 안정적인 인물·자연광 스냅</td>
+        </tr>
+        <tr data-id="10">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="10" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">10. 스튜디오 노팅</div>
+                <div class="studio-eng">대구</div>
+                <div class="status-dot" data-status-badge="10" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/studio.noting/" class="insta-link">@studio.noting ↗</a></td>
+          <td><span class="badge badge-film">비토탈(기획연출)</span></td>
+          <td>
+            <div class="price-main">160만+VAT</div>
+            <div class="price-sub">160만 원 VAT 별도 (초상권 동의 -5만)</div>
+          </td>
+          <td style="white-space:nowrap;">5시간</td>
+          <td>드레스·예복 최대 3벌</td>
+          <td>원본 전체 / 리터칭 20장 + 폰스냅 200장+</td>
+          <td>필름1롤(30컷)+캠코더+인화15장</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">커튼·배경지·생화·케이크까지 직접 기획해 주는 화보 프로젝트형 프리미엄 연출 스튜디오</td>
+        </tr>
+        <tr data-id="11">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="11" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">11. 오엔에이 스튜디오</div>
+                <div class="studio-eng">대구</div>
+                <div class="status-dot" data-status-badge="11" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/ona_studio_/" class="insta-link">@ona_studio_ ↗</a></td>
+          <td><span class="badge badge-total">토탈</span></td>
+          <td>
+            <div class="price-main">290만 원</div>
+            <div class="price-sub">290만 원 (2027년 기준, VAT 포함)</div>
+          </td>
+          <td style="white-space:nowrap;">8시간</td>
+          <td>수입드레스 2벌 + 캐주얼 1벌(지참)</td>
+          <td>원본 전체 / 리터칭 15장(재수정 무제한)</td>
+          <td>액자 2개 + 인화 13장 (+폰스냅 100장)</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">유행 안 타는 깔끔한 배경과 깊은 흑백 무드, 재수정 무제한·헬퍼비 없는 탄탄한 대구 토탈</td>
+        </tr>
+        <tr data-id="12">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="12" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">12. 스튜디오 클로드</div>
+                <div class="studio-eng">서울</div>
+                <div class="status-dot" data-status-badge="12" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/studio__claude/" class="insta-link">@studio__claude ↗</a></td>
+          <td><span class="badge badge-non">비토탈</span></td>
+          <td>
+            <div class="price-main">180만 원</div>
+            <div class="price-sub">180만 원 (VAT 포함)</div>
+          </td>
+          <td style="white-space:nowrap;">약 5시간</td>
+          <td>4벌 (드레스 3벌 기준)</td>
+          <td>원본 전체 / 리터칭 20장</td>
+          <td>20P앨범 + 40×60액자 + 출력2 + 폴라2</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">화이트·그레이·블랙 호리존 실내 전용, 손끝·시선까지 세밀히 잡아주는 인물중심 정석</td>
+        </tr>
+        <tr data-id="13">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="13" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">13. 스튜디오 낙원</div>
+                <div class="studio-eng">서울</div>
+                <div class="status-dot" data-status-badge="13" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/nakwon.snap/" class="insta-link">@nakwon.snap ↗</a></td>
+          <td><span class="badge badge-non">비토탈(스냅)</span></td>
+          <td>
+            <div class="price-main">85~100만 원</div>
+            <div class="price-sub">할인가 85만 / 정상 100만 (초상권미동의+5만)</div>
+          </td>
+          <td style="white-space:nowrap;">4시간</td>
+          <td>제한 미기재</td>
+          <td>원본 전체 / 보정 20장 + 흑백 서비스</td>
+          <td>데이터형</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">부드러운 필름 색감과 고풍스러운 빈티지 무드, 야외 컷이 특히 예쁜 85만 원대 가성비</td>
+        </tr>
+        <tr data-id="14">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="14" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">14. 논코니엘</div>
+                <div class="studio-eng">서울</div>
+                <div class="status-dot" data-status-badge="14" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/nonco_niel/" class="insta-link">@nonco_niel ↗</a></td>
+          <td><span class="badge badge-non">비토탈</span></td>
+          <td>
+            <div class="price-main">165만 원</div>
+            <div class="price-sub">165만 원</div>
+          </td>
+          <td style="white-space:nowrap;">4시간(15시~)</td>
+          <td>4벌</td>
+          <td>원본+수정본 포함 (재수정 컨펌 1회)</td>
+          <td>없음 (사진 퀄리티 집중)</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">앨범·액자 없이 촬영과 데이터 완성도에 집중한 세련되고 정제된 인물중심</td>
+        </tr>
+        <tr data-id="15">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="15" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">15. 미모 스튜디오</div>
+                <div class="studio-eng">서울</div>
+                <div class="status-dot" data-status-badge="15" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/mimostudio.kr/" class="insta-link">@mimostudio.kr ↗</a></td>
+          <td><span class="badge badge-total">드레스포함(헤메별도)</span></td>
+          <td>
+            <div class="price-main">90~110만 원</div>
+            <div class="price-sub">SNS동의 90만 / 정상가 110만</div>
+          </td>
+          <td style="white-space:nowrap;">4시간(촬영3.5)</td>
+          <td>드레스 3벌 무료 대여 + 수트 지참</td>
+          <td>원본 전체(3~7일) / 디테일보정 20장</td>
+          <td>당일 포토테이블용 수정본 인화</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">하루 한 팀 프라이빗 자연광 실내, 드레스 3벌 무료 대여라 드레스비 아끼기 좋은 곳</td>
+        </tr>
+        <tr data-id="16">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="16" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">16. 오프제</div>
+                <div class="studio-eng">서울</div>
+                <div class="status-dot" data-status-badge="16" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/ofje__/" class="insta-link">@ofje__ ↗</a></td>
+          <td><span class="badge badge-film">비토탈(대관료별도)</span></td>
+          <td>
+            <div class="price-main">180~190만 원</div>
+            <div class="price-sub">초상권동의 180만 / 기본 190만 (대관료별도)</div>
+          </td>
+          <td style="white-space:nowrap;">4시간 30분</td>
+          <td>3착장 (환복 2회)</td>
+          <td>디지털 1,500장+ / 인물보정 50장</td>
+          <td>필름 7롤 스캔본 + 폴라로이드 4장</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">작가 2인이 디지털+필름 7롤을 함께 찍고 보정본 50장을 주는 압도적 필름 맛집</td>
+        </tr>
+        <tr data-id="17">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="17" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">17. 누도 스튜디오</div>
+                <div class="studio-eng">충북 청주</div>
+                <div class="status-dot" data-status-badge="17" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/nudo.pic/" class="insta-link">@nudo.pic ↗</a></td>
+          <td><span class="badge badge-total">드레스·수트1벌포함</span></td>
+          <td>
+            <div class="price-main">195만 원</div>
+            <div class="price-sub">195만 원 (패키지 3-1)</div>
+          </td>
+          <td style="white-space:nowrap;">3시간(헤메제외)</td>
+          <td>드레스1+수트1 무료대여 + 개인1</td>
+          <td>원본 / 컬러20+흑백20 (총 40장)</td>
+          <td>20P앨범+액자1(+9컷액자)+인화20</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">여성 대표님 촬영, 드레스·수트 1벌 대여에 헤어변형 무제한·보정 40장까지 알찬 구성</td>
+        </tr>
+        <tr data-id="18">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="18" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">18. 스튜디오 클레브</div>
+                <div class="studio-eng">서울(강남)</div>
+                <div class="status-dot" data-status-badge="18" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/cleve_studio/" class="insta-link">@cleve_studio ↗</a></td>
+          <td><span class="badge badge-non">비토탈</span></td>
+          <td>
+            <div class="price-main">199~209만 원</div>
+            <div class="price-sub">비수기(12·7·8월) 199만 / 정규 209만</div>
+          </td>
+          <td style="white-space:nowrap;">5시간</td>
+          <td>의상 4벌</td>
+          <td>원본 전체 / 보정 20장</td>
+          <td>20P 앨범 1권 + 20R 액자 1개</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">‘인물보다 관계, 포즈보다 감정’ 슬로건처럼 웃음과 눈빛 타이밍이 자연스러운 곳</td>
+        </tr>
+        <tr data-id="19">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="19" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">19. 스튜디오 크러쉬온유</div>
+                <div class="studio-eng">서울</div>
+                <div class="status-dot" data-status-badge="19" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/always.crushonyou/" class="insta-link">@always.crushonyou ↗</a></td>
+          <td><span class="badge badge-film">비토탈(변형포함)</span></td>
+          <td>
+            <div class="price-main">190만 원</div>
+            <div class="price-sub">190만 원 (VAT 포함, 대여비 포함)</div>
+          </td>
+          <td style="white-space:nowrap;">5시간</td>
+          <td>드레스·정장 최대 3벌</td>
+          <td>원본+필름스캔 / 보정25+필름5</td>
+          <td>필름 2롤(72컷) + 폴라로이드 10컷</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">차분하고 깊이감 있는 영화 같은 색감, 대여비+헤어변형 무제한+필름 2롤까지 알찬 구성</td>
+        </tr>
+        <tr data-id="20">
+          <td class="sticky-col">
+            <div class="studio-cell">
+              <button type="button" class="fav-btn" data-fav="20" aria-label="찜하기">☆</button>
+              <div>
+                <div class="studio-name">20. 사뭇</div>
+                <div class="studio-eng">서울</div>
+                <div class="status-dot" data-status-badge="20" style="display:none;"></div>
+              </div>
+            </div>
+          </td>
+          <td><a href="https://www.instagram.com/_4moot/" class="insta-link">@_4moot ↗</a></td>
+          <td><span class="badge badge-non">비토탈(스냅)</span></td>
+          <td>
+            <div class="price-main">55만 원</div>
+            <div class="price-sub">55만 원 (VAT 포함)</div>
+          </td>
+          <td style="white-space:nowrap;">2~3시간</td>
+          <td>최대 2벌</td>
+          <td>원본 전체 / 색감·피부 보정 20장</td>
+          <td>필름 사진 30장 포함</td>
+          <td style="min-width:190px;color:var(--text-muted);font-size:12.5px;">55만 원대에 디지털+필름 30장까지 담아주는 잔잔한 감성 스냅</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div id="cardsGrid" class="cards-grid" style="display:none;">
+      <div class="s-card" data-id="01">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="01">☆</button>
+            <div>
+              <div class="studio-name">01. 소르아</div>
+              <div class="studio-eng">서울(청담)</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">205~235만 원</div>
+            <div class="status-dot" data-status-badge="01" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/sorra.wedding/" class="insta-link">@sorra.wedding ↗</a>
+          <span class="badge badge-non">비토탈</span>
+          <span class="badge badge-non">#인물중심</span><span class="badge badge-non">#웜톤</span><span class="badge badge-non">#정찰제</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">5시간 · 드레스 3벌 + 캐주얼 1벌(선택)</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체(3일) / 리터칭 20컷(60일)</span>
+          <span class="k">구성·특전</span><span class="v">액자 1(205만) 또는 앨범 1(235만)</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">과한 대비 없이 은은하고 따뜻한 웜톤, 베일·플라워 연출이 고급스러운 정석 인물중심</span>
+          <span class="k" data-note-k="01" style="display:none;">내 메모</span><span class="v" data-note-v="01" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="02">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="02">☆</button>
+            <div>
+              <div class="studio-name">02. 코얼 스튜디오</div>
+              <div class="studio-eng">서울</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">187만 원</div>
+            <div class="status-dot" data-status-badge="02" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/studio_cour/" class="insta-link">@studio_cour ↗</a>
+          <span class="badge badge-non">비토탈</span>
+          <span class="badge badge-non">#야외정원</span><span class="badge badge-non">#자연광</span><span class="badge badge-non">#로드씬옵션</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">4시간 · 총 4벌</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체 / 수정본 제공</span>
+          <span class="k">구성·특전</span><span class="v">20P 앨범 1권 + 20R 액자 1개</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">살롱드룬 계열, 단독주택 야외정원 + 모던 실내를 자연광으로 담는 내추럴 로맨틱</span>
+          <span class="k" data-note-k="02" style="display:none;">내 메모</span><span class="v" data-note-v="02" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="03">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="03">☆</button>
+            <div>
+              <div class="studio-name">03. 파누 스튜디오</div>
+              <div class="studio-eng">서울(청담)</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">200~240만 원</div>
+            <div class="status-dot" data-status-badge="03" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/fanu.studio/" class="insta-link">@fanu.studio ↗</a>
+          <span class="badge badge-non">비토탈</span>
+          <span class="badge badge-non">#클래식</span><span class="badge badge-non">#디지털상품</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">5시간 · 드레스 3벌 + 캐주얼 1벌(선택)</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체 / 리터칭 20컷</span>
+          <span class="k">구성·특전</span><span class="v">240만 상품 시 40×60 액자 + 20P 앨범</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">불필요한 소품 없이 정제되고 담백한 구도, 드레스 실루엣이 또렷한 클래식 톤</span>
+          <span class="k" data-note-k="03" style="display:none;">내 메모</span><span class="v" data-note-v="03" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="04">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="04">☆</button>
+            <div>
+              <div class="studio-name">04. 누노마 스튜디오</div>
+              <div class="studio-eng">대구</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">350~680만 원</div>
+            <div class="status-dot" data-status-badge="04" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/noma.house/" class="insta-link">@noma.house ↗</a>
+          <span class="badge badge-total">토탈</span>
+          <span class="badge badge-non">#하이엔드토탈</span><span class="badge badge-non">#헤메·헬퍼포함</span><span class="badge badge-non">#대저택</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">5~12시간 · 드레스 2~4벌 + 캐주얼 1벌(H/A/B)</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체 / 리터칭 20~30장</span>
+          <span class="k">구성·특전</span><span class="v">20P 앨범(H/A/B) + 아크릴 액자</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">노마하우스 프리미엄 라인, 차분하고 세련된 빈티지 대저택 화보 무드</span>
+          <span class="k" data-note-k="04" style="display:none;">내 메모</span><span class="v" data-note-v="04" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="05">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="05">☆</button>
+            <div>
+              <div class="studio-name">05. 모과</div>
+              <div class="studio-eng">서울</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">65~80만 원</div>
+            <div class="status-dot" data-status-badge="05" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/mogwa.eu/" class="insta-link">@mogwa.eu ↗</a>
+          <span class="badge badge-film">비토탈(스냅)</span>
+          <span class="badge badge-non">#흑백넉넉</span><span class="badge badge-non">#캠코더</span><span class="badge badge-non">#폴라로이드</span><span class="badge badge-non">#야외혼합</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">3.5~5.5시간 · 최대 2~3착장</span>
+          <span class="k">원본·보정</span><span class="v">원본(5일이내) / 컬러20~30 + 흑백20~30</span>
+          <span class="k">구성·특전</span><span class="v">와이드 폴라로이드 5~10장 + 캠코더(올데이)</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">스튜디오+야외 감성 스냅, 흑백 보정본이 컬러만큼 많고 빈티지 캠코더까지 포함</span>
+          <span class="k" data-note-k="05" style="display:none;">내 메모</span><span class="v" data-note-v="05" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="06">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="06">☆</button>
+            <div>
+              <div class="studio-name">06. 여름테</div>
+              <div class="studio-eng">인천</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">152~175만 원</div>
+            <div class="status-dot" data-status-badge="06" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/yeoreumte/" class="insta-link">@yeoreumte ↗</a>
+          <span class="badge badge-total">준토탈</span>
+          <span class="badge badge-non">#인천권</span><span class="badge badge-non">#헤메포함</span><span class="badge badge-non">#야외혼합</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">약 3시간 · 드레스 2벌 포함</span>
+          <span class="k">원본·보정</span><span class="v">원고 미기재(문의 필요)</span>
+          <span class="k">구성·특전</span><span class="v">부케 포함 (색상 선택)</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">인천에서 스튜디오 1h+야외 1곳을 헤메·드레스·부케 포함으로 편하게 찍는 실속형</span>
+          <span class="k" data-note-k="06" style="display:none;">내 메모</span><span class="v" data-note-v="06" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="07">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="07">☆</button>
+            <div>
+              <div class="studio-name">07. 유인서울</div>
+              <div class="studio-eng">서울 / 제주</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">80~100만 원</div>
+            <div class="status-dot" data-status-badge="07" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/youin.seoul/" class="insta-link">@youin.seoul ↗</a>
+          <span class="badge badge-film">비토탈(스냅)</span>
+          <span class="badge badge-non">#자연광</span><span class="badge badge-non">#빈티지</span><span class="badge badge-non">#필름옵션</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">3~5시간 · 제한 미기재</span>
+          <span class="k">원본·보정</span><span class="v">원본 1,000장+ / 보정 20~30장</span>
+          <span class="k">구성·특전</span><span class="v">필름 1롤(+10만), 빈티지디카(+10만)</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">억지 포즈 없이 편안한 현장 분위기로 자연스러운 웃음을 끌어내는 레트로 감성 스냅</span>
+          <span class="k" data-note-k="07" style="display:none;">내 메모</span><span class="v" data-note-v="07" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="08">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="08">☆</button>
+            <div>
+              <div class="studio-name">08. 비엔토 스튜디오</div>
+              <div class="studio-eng">강원 강릉</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">125만 원</div>
+            <div class="status-dot" data-status-badge="08" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/vientostudio_in/" class="insta-link">@vientostudio_in ↗</a>
+          <span class="badge badge-film">비토탈</span>
+          <span class="badge badge-non">#강릉</span><span class="badge badge-non">#드론영상</span><span class="badge badge-non">#실내+야외</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">4시간 · 최대 3벌</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체 / 셀렉 수정본 30장</span>
+          <span class="k">구성·특전</span><span class="v">드론 촬영 + 드론 시네마틱 영상 서비스</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">강릉 하늘·잔디·바다 색감을 맑게 담고 드론 시네마틱 영상까지 무료로 주는 스튜디오</span>
+          <span class="k" data-note-k="08" style="display:none;">내 메모</span><span class="v" data-note-v="08" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="09">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="09">☆</button>
+            <div>
+              <div class="studio-name">09. 프롬미노</div>
+              <div class="studio-eng">제주</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">80~130만+VAT</div>
+            <div class="status-dot" data-status-badge="09" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/fromino.s" class="insta-link">@fromino.s ↗</a>
+          <span class="badge badge-non">비토탈/토탈선택</span>
+          <span class="badge badge-non">#제주스냅</span><span class="badge badge-non">#실내+야외</span><span class="badge badge-non">#토탈옵션</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">2~4시간 · 2~4벌 (장소별 1벌)</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체 / 리터칭 15~30장</span>
+          <span class="k">구성·특전</span><span class="v">토탈 선택 시 헤메·드레스2·수트1·부케</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">스튜디오 1곳+야외 1~3곳 조합으로 제주 변덕스러운 날씨에도 안정적인 인물·자연광 스냅</span>
+          <span class="k" data-note-k="09" style="display:none;">내 메모</span><span class="v" data-note-v="09" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="10">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="10">☆</button>
+            <div>
+              <div class="studio-name">10. 스튜디오 노팅</div>
+              <div class="studio-eng">대구</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">160만+VAT</div>
+            <div class="status-dot" data-status-badge="10" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/studio.noting/" class="insta-link">@studio.noting ↗</a>
+          <span class="badge badge-film">비토탈(기획연출)</span>
+          <span class="badge badge-non">#맞춤연출</span><span class="badge badge-non">#3인팀</span><span class="badge badge-non">#필름+캠코더</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">5시간 · 드레스·예복 최대 3벌</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체 / 리터칭 20장 + 폰스냅 200장+</span>
+          <span class="k">구성·특전</span><span class="v">필름1롤(30컷)+캠코더+인화15장</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">커튼·배경지·생화·케이크까지 직접 기획해 주는 화보 프로젝트형 프리미엄 연출 스튜디오</span>
+          <span class="k" data-note-k="10" style="display:none;">내 메모</span><span class="v" data-note-v="10" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="11">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="11">☆</button>
+            <div>
+              <div class="studio-name">11. 오엔에이 스튜디오</div>
+              <div class="studio-eng">대구</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">290만 원</div>
+            <div class="status-dot" data-status-badge="11" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/ona_studio_/" class="insta-link">@ona_studio_ ↗</a>
+          <span class="badge badge-total">토탈</span>
+          <span class="badge badge-non">#대구토탈</span><span class="badge badge-non">#헬퍼비없음</span><span class="badge badge-non">#깊은흑백</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">8시간 · 수입드레스 2벌 + 캐주얼 1벌(지참)</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체 / 리터칭 15장(재수정 무제한)</span>
+          <span class="k">구성·특전</span><span class="v">액자 2개 + 인화 13장 (+폰스냅 100장)</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">유행 안 타는 깔끔한 배경과 깊은 흑백 무드, 재수정 무제한·헬퍼비 없는 탄탄한 대구 토탈</span>
+          <span class="k" data-note-k="11" style="display:none;">내 메모</span><span class="v" data-note-v="11" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="12">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="12">☆</button>
+            <div>
+              <div class="studio-name">12. 스튜디오 클로드</div>
+              <div class="studio-eng">서울</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">180만 원</div>
+            <div class="status-dot" data-status-badge="12" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/studio__claude/" class="insta-link">@studio__claude ↗</a>
+          <span class="badge badge-non">비토탈</span>
+          <span class="badge badge-non">#호리존정석</span><span class="badge badge-non">#실시간모니터</span><span class="badge badge-non">#클래식</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">약 5시간 · 4벌 (드레스 3벌 기준)</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체 / 리터칭 20장</span>
+          <span class="k">구성·특전</span><span class="v">20P앨범 + 40×60액자 + 출력2 + 폴라2</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">화이트·그레이·블랙 호리존 실내 전용, 손끝·시선까지 세밀히 잡아주는 인물중심 정석</span>
+          <span class="k" data-note-k="12" style="display:none;">내 메모</span><span class="v" data-note-v="12" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="13">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="13">☆</button>
+            <div>
+              <div class="studio-name">13. 스튜디오 낙원</div>
+              <div class="studio-eng">서울</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">85~100만 원</div>
+            <div class="status-dot" data-status-badge="13" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/nakwon.snap/" class="insta-link">@nakwon.snap ↗</a>
+          <span class="badge badge-non">비토탈(스냅)</span>
+          <span class="badge badge-non">#가성비</span><span class="badge badge-non">#필름색감</span><span class="badge badge-non">#야외2곳가능</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">4시간 · 제한 미기재</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체 / 보정 20장 + 흑백 서비스</span>
+          <span class="k">구성·특전</span><span class="v">데이터형</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">부드러운 필름 색감과 고풍스러운 빈티지 무드, 야외 컷이 특히 예쁜 85만 원대 가성비</span>
+          <span class="k" data-note-k="13" style="display:none;">내 메모</span><span class="v" data-note-v="13" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="14">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="14">☆</button>
+            <div>
+              <div class="studio-name">14. 논코니엘</div>
+              <div class="studio-eng">서울</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">165만 원</div>
+            <div class="status-dot" data-status-badge="14" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/nonco_niel/" class="insta-link">@nonco_niel ↗</a>
+          <span class="badge badge-non">비토탈</span>
+          <span class="badge badge-non">#데이터집중</span><span class="badge badge-non">#정제된구도</span><span class="badge badge-non">#재수정1회</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">4시간(15시~) · 4벌</span>
+          <span class="k">원본·보정</span><span class="v">원본+수정본 포함 (재수정 컨펌 1회)</span>
+          <span class="k">구성·특전</span><span class="v">없음 (사진 퀄리티 집중)</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">앨범·액자 없이 촬영과 데이터 완성도에 집중한 세련되고 정제된 인물중심</span>
+          <span class="k" data-note-k="14" style="display:none;">내 메모</span><span class="v" data-note-v="14" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="15">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="15">☆</button>
+            <div>
+              <div class="studio-name">15. 미모 스튜디오</div>
+              <div class="studio-eng">서울</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">90~110만 원</div>
+            <div class="status-dot" data-status-badge="15" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/mimostudio.kr/" class="insta-link">@mimostudio.kr ↗</a>
+          <span class="badge badge-total">드레스포함(헤메별도)</span>
+          <span class="badge badge-non">#드레스3벌무료</span><span class="badge badge-non">#가성비</span><span class="badge badge-non">#하루한팀</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">4시간(촬영3.5) · 드레스 3벌 무료 대여 + 수트 지참</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체(3~7일) / 디테일보정 20장</span>
+          <span class="k">구성·특전</span><span class="v">당일 포토테이블용 수정본 인화</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">하루 한 팀 프라이빗 자연광 실내, 드레스 3벌 무료 대여라 드레스비 아끼기 좋은 곳</span>
+          <span class="k" data-note-k="15" style="display:none;">내 메모</span><span class="v" data-note-v="15" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="16">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="16">☆</button>
+            <div>
+              <div class="studio-name">16. 오프제</div>
+              <div class="studio-eng">서울</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">180~190만 원</div>
+            <div class="status-dot" data-status-badge="16" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/ofje__/" class="insta-link">@ofje__ ↗</a>
+          <span class="badge badge-film">비토탈(대관료별도)</span>
+          <span class="badge badge-non">#필름7롤</span><span class="badge badge-non">#작가2인</span><span class="badge badge-non">#보정50장</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">4시간 30분 · 3착장 (환복 2회)</span>
+          <span class="k">원본·보정</span><span class="v">디지털 1,500장+ / 인물보정 50장</span>
+          <span class="k">구성·특전</span><span class="v">필름 7롤 스캔본 + 폴라로이드 4장</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">작가 2인이 디지털+필름 7롤을 함께 찍고 보정본 50장을 주는 압도적 필름 맛집</span>
+          <span class="k" data-note-k="16" style="display:none;">내 메모</span><span class="v" data-note-v="16" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="17">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="17">☆</button>
+            <div>
+              <div class="studio-name">17. 누도 스튜디오</div>
+              <div class="studio-eng">충북 청주</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">195만 원</div>
+            <div class="status-dot" data-status-badge="17" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/nudo.pic/" class="insta-link">@nudo.pic ↗</a>
+          <span class="badge badge-total">드레스·수트1벌포함</span>
+          <span class="badge badge-non">#청주</span><span class="badge badge-non">#변형무제한</span><span class="badge badge-non">#보정40장</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">3시간(헤메제외) · 드레스1+수트1 무료대여 + 개인1</span>
+          <span class="k">원본·보정</span><span class="v">원본 / 컬러20+흑백20 (총 40장)</span>
+          <span class="k">구성·특전</span><span class="v">20P앨범+액자1(+9컷액자)+인화20</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">여성 대표님 촬영, 드레스·수트 1벌 대여에 헤어변형 무제한·보정 40장까지 알찬 구성</span>
+          <span class="k" data-note-k="17" style="display:none;">내 메모</span><span class="v" data-note-v="17" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="18">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="18">☆</button>
+            <div>
+              <div class="studio-name">18. 스튜디오 클레브</div>
+              <div class="studio-eng">서울(강남)</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">199~209만 원</div>
+            <div class="status-dot" data-status-badge="18" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/cleve_studio/" class="insta-link">@cleve_studio ↗</a>
+          <span class="badge badge-non">비토탈</span>
+          <span class="badge badge-non">#강남</span><span class="badge badge-non">#감정중심</span><span class="badge badge-non">#비수기할인</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">5시간 · 의상 4벌</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체 / 보정 20장</span>
+          <span class="k">구성·특전</span><span class="v">20P 앨범 1권 + 20R 액자 1개</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">‘인물보다 관계, 포즈보다 감정’ 슬로건처럼 웃음과 눈빛 타이밍이 자연스러운 곳</span>
+          <span class="k" data-note-k="18" style="display:none;">내 메모</span><span class="v" data-note-v="18" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="19">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="19">☆</button>
+            <div>
+              <div class="studio-name">19. 스튜디오 크러쉬온유</div>
+              <div class="studio-eng">서울</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">190만 원</div>
+            <div class="status-dot" data-status-badge="19" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/always.crushonyou/" class="insta-link">@always.crushonyou ↗</a>
+          <span class="badge badge-film">비토탈(변형포함)</span>
+          <span class="badge badge-non">#필름2롤</span><span class="badge badge-non">#변형무제한</span><span class="badge badge-non">#깊은톤</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">5시간 · 드레스·정장 최대 3벌</span>
+          <span class="k">원본·보정</span><span class="v">원본+필름스캔 / 보정25+필름5</span>
+          <span class="k">구성·특전</span><span class="v">필름 2롤(72컷) + 폴라로이드 10컷</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">차분하고 깊이감 있는 영화 같은 색감, 대여비+헤어변형 무제한+필름 2롤까지 알찬 구성</span>
+          <span class="k" data-note-k="19" style="display:none;">내 메모</span><span class="v" data-note-v="19" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+      <div class="s-card" data-id="20">
+        <div class="s-card-head">
+          <div class="s-card-title">
+            <button type="button" class="fav-btn" data-fav="20">☆</button>
+            <div>
+              <div class="studio-name">20. 사뭇</div>
+              <div class="studio-eng">서울</div>
+            </div>
+          </div>
+          <div class="s-card-price">
+            <div class="price-main">55만 원</div>
+            <div class="status-dot" data-status-badge="20" style="display:none;"></div>
+          </div>
+        </div>
+        <div class="s-card-meta">
+          <a href="https://www.instagram.com/_4moot/" class="insta-link">@_4moot ↗</a>
+          <span class="badge badge-non">비토탈(스냅)</span>
+          <span class="badge badge-non">#초가성비</span><span class="badge badge-non">#디지털+필름</span><span class="badge badge-non">#잔잔한감정</span>
+        </div>
+        <div class="s-card-rows">
+          <span class="k">시간·의상</span><span class="v">2~3시간 · 최대 2벌</span>
+          <span class="k">원본·보정</span><span class="v">원본 전체 / 색감·피부 보정 20장</span>
+          <span class="k">구성·특전</span><span class="v">필름 사진 30장 포함</span>
+          <span class="k">무드</span><span class="v" style="color:var(--text-muted);">55만 원대에 디지털+필름 30장까지 담아주는 잔잔한 감성 스냅</span>
+          <span class="k" data-note-k="20" style="display:none;">내 메모</span><span class="v" data-note-v="20" style="display:none;color:var(--accent);"></span>
+        </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h2 id="mTitle"></h2>
+        <div style="font-size:12.5px;color:var(--text-muted);margin-top:3px;" id="mSub"></div>
+        <a href="https://www.instagram.com/sorra.wedding/" data-modal-link="01" class="insta-link" style="display:none;margin-top:6px;">@sorra.wedding 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/studio_cour/" data-modal-link="02" class="insta-link" style="display:none;margin-top:6px;">@studio_cour 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/fanu.studio/" data-modal-link="03" class="insta-link" style="display:none;margin-top:6px;">@fanu.studio 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/noma.house/" data-modal-link="04" class="insta-link" style="display:none;margin-top:6px;">@noma.house 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/mogwa.eu/" data-modal-link="05" class="insta-link" style="display:none;margin-top:6px;">@mogwa.eu 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/yeoreumte/" data-modal-link="06" class="insta-link" style="display:none;margin-top:6px;">@yeoreumte 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/youin.seoul/" data-modal-link="07" class="insta-link" style="display:none;margin-top:6px;">@youin.seoul 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/vientostudio_in/" data-modal-link="08" class="insta-link" style="display:none;margin-top:6px;">@vientostudio_in 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/fromino.s" data-modal-link="09" class="insta-link" style="display:none;margin-top:6px;">@fromino.s 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/studio.noting/" data-modal-link="10" class="insta-link" style="display:none;margin-top:6px;">@studio.noting 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/ona_studio_/" data-modal-link="11" class="insta-link" style="display:none;margin-top:6px;">@ona_studio_ 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/studio__claude/" data-modal-link="12" class="insta-link" style="display:none;margin-top:6px;">@studio__claude 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/nakwon.snap/" data-modal-link="13" class="insta-link" style="display:none;margin-top:6px;">@nakwon.snap 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/nonco_niel/" data-modal-link="14" class="insta-link" style="display:none;margin-top:6px;">@nonco_niel 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/mimostudio.kr/" data-modal-link="15" class="insta-link" style="display:none;margin-top:6px;">@mimostudio.kr 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/ofje__/" data-modal-link="16" class="insta-link" style="display:none;margin-top:6px;">@ofje__ 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/nudo.pic/" data-modal-link="17" class="insta-link" style="display:none;margin-top:6px;">@nudo.pic 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/cleve_studio/" data-modal-link="18" class="insta-link" style="display:none;margin-top:6px;">@cleve_studio 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/always.crushonyou/" data-modal-link="19" class="insta-link" style="display:none;margin-top:6px;">@always.crushonyou 인스타그램 열기 ↗</a>
+        <a href="https://www.instagram.com/_4moot/" data-modal-link="20" class="insta-link" style="display:none;margin-top:6px;">@_4moot 인스타그램 열기 ↗</a>
+      </div>
+      <button type="button" class="modal-close" id="mClose">✕</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<script>
+const STUDIOS = [
+  {
+    id: "01", name: "소르아", eng: "SOR A", regions: ["서울"], regionDetail: "서울(청담)",
+    insta: "@sorra.wedding", instaUrl: "https://www.instagram.com/sorra.wedding/",
+    type: "비토탈", typeTag: "비토탈",
+    minPrice: 205, maxPrice: 235, priceLabel: "205~235만 원",
+    priceDetail: "액자형 205만 / 앨범형 235만 (정찰제)",
+    hours: 5, timeLabel: "5시간",
+    outfits: "드레스 3벌 + 캐주얼 1벌(선택)",
+    files: "원본 전체(3일) / 리터칭 20컷(60일)",
+    goods: "액자 1(205만) 또는 앨범 1(235만)",
+    features: ["인물중심", "웜톤", "정찰제"],
+    outdoor: false, filmVideo: false, totalIncluded: false,
+    mood: "과한 대비 없이 은은하고 따뜻한 웜톤, 베일·플라워 연출이 고급스러운 정석 인물중심",
+    extra: "포토1+어시1, 드레스 질감·손끝 각도 디테일 디렉팅"
+  },
+  {
+    id: "02", name: "코얼 스튜디오", eng: "COUR", regions: ["서울"], regionDetail: "서울",
+    insta: "@studio_cour", instaUrl: "https://www.instagram.com/studio_cour/",
+    type: "비토탈", typeTag: "비토탈",
+    minPrice: 187, maxPrice: 187, priceLabel: "187만 원",
+    priceDetail: "187만 원 (VAT 포함)",
+    hours: 4, timeLabel: "4시간",
+    outfits: "총 4벌",
+    files: "원본 전체 / 수정본 제공",
+    goods: "20P 앨범 1권 + 20R 액자 1개",
+    features: ["야외정원", "자연광", "로드씬옵션"],
+    outdoor: true, filmVideo: false, totalIncluded: false,
+    mood: "살롱드룬 계열, 단독주택 야외정원 + 모던 실내를 자연광으로 담는 내추럴 로맨틱",
+    extra: "시간추가 11만/h, 로드씬 11만, 의상추가 22만, 대표지정 33만/실장 22만"
+  },
+  {
+    id: "03", name: "파누 스튜디오", eng: "FANU", regions: ["서울"], regionDetail: "서울(청담)",
+    insta: "@fanu.studio", instaUrl: "https://www.instagram.com/fanu.studio/",
+    type: "비토탈", typeTag: "비토탈",
+    minPrice: 200, maxPrice: 240, priceLabel: "200~240만 원",
+    priceDetail: "디지털형 200만 / 앨범·액자형 240만",
+    hours: 5, timeLabel: "5시간",
+    outfits: "드레스 3벌 + 캐주얼 1벌(선택)",
+    files: "원본 전체 / 리터칭 20컷",
+    goods: "240만 상품 시 40×60 액자 + 20P 앨범",
+    features: ["클래식", "디지털상품"],
+    outdoor: false, filmVideo: false, totalIncluded: false,
+    mood: "불필요한 소품 없이 정제되고 담백한 구도, 드레스 실루엣이 또렷한 클래식 톤",
+    extra: "10시/13시30분 시작, 캐주얼→드레스 변경 22만(수정본+3장)"
+  },
+  {
+    id: "04", name: "누노마 스튜디오", eng: "NOMA HOUSE", regions: ["대구"], regionDetail: "대구",
+    insta: "@noma.house", instaUrl: "https://www.instagram.com/noma.house/",
+    type: "토탈", typeTag: "토탈",
+    minPrice: 350, maxPrice: 680, priceLabel: "350~680만 원",
+    priceDetail: "동절기W 350 / H 480 / A 580 / B 680만",
+    hours: 9, timeLabel: "5~12시간",
+    outfits: "드레스 2~4벌 + 캐주얼 1벌(H/A/B)",
+    files: "원본 전체 / 리터칭 20~30장",
+    goods: "20P 앨범(H/A/B) + 아크릴 액자",
+    features: ["하이엔드토탈", "헤메·헬퍼포함", "대저택"],
+    outdoor: true, filmVideo: false, totalIncluded: true,
+    mood: "노마하우스 프리미엄 라인, 차분하고 세련된 빈티지 대저택 화보 무드",
+    extra: "헤메·헬퍼·헤어변형(1~4회) 모두 포함, W타입은 12~2월 동절기 전용"
+  },
+  {
+    id: "05", name: "모과", eng: "MOGWA", regions: ["서울"], regionDetail: "서울",
+    insta: "@mogwa.eu", instaUrl: "https://www.instagram.com/mogwa.eu/",
+    type: "비토탈", typeTag: "비토탈(스냅)",
+    minPrice: 65, maxPrice: 80, priceLabel: "65~80만 원",
+    priceDetail: "ALL DAY 65만(오픈가, 정상 80만) / 기본 별도",
+    hours: 5.5, timeLabel: "3.5~5.5시간",
+    outfits: "최대 2~3착장",
+    files: "원본(5일이내) / 컬러20~30 + 흑백20~30",
+    goods: "와이드 폴라로이드 5~10장 + 캠코더(올데이)",
+    features: ["흑백넉넉", "캠코더", "폴라로이드", "야외혼합"],
+    outdoor: true, filmVideo: true, totalIncluded: false,
+    mood: "스튜디오+야외 감성 스냅, 흑백 보정본이 컬러만큼 많고 빈티지 캠코더까지 포함",
+    extra: "기본: 야외1+스튜디오1 / 올데이: 야외2+스튜디오1 + 빈티지 캠코더 영상"
+  },
+  {
+    id: "06", name: "여름테", eng: "YEOREUMTE", regions: ["인천"], regionDetail: "인천",
+    insta: "@yeoreumte", instaUrl: "https://www.instagram.com/yeoreumte/",
+    type: "토탈", typeTag: "준토탈",
+    minPrice: 152, maxPrice: 175, priceLabel: "152~175만 원",
+    priceDetail: "기본 152만 (스튜디오2h+3만, 헬퍼+20만)",
+    hours: 3, timeLabel: "약 3시간",
+    outfits: "드레스 2벌 포함",
+    files: "원고 미기재(문의 필요)",
+    goods: "부케 포함 (색상 선택)",
+    features: ["인천권", "헤메포함", "야외혼합"],
+    outdoor: true, filmVideo: false, totalIncluded: true,
+    mood: "인천에서 스튜디오 1h+야외 1곳을 헤메·드레스·부케 포함으로 편하게 찍는 실속형",
+    extra: "신랑·신부 헤메 포함, 헬퍼비 포함 총 175만 원"
+  },
+  {
+    id: "07", name: "유인서울", eng: "YOUIN SEOUL", regions: ["서울", "지방기타"], regionDetail: "서울 / 제주",
+    insta: "@youin.seoul", instaUrl: "https://www.instagram.com/youin.seoul/",
+    type: "비토탈", typeTag: "비토탈(스냅)",
+    minPrice: 80, maxPrice: 100, priceLabel: "80~100만 원",
+    priceDetail: "3시간 80만 / 5시간 100만 (유하 작가)",
+    hours: 5, timeLabel: "3~5시간",
+    outfits: "제한 미기재",
+    files: "원본 1,000장+ / 보정 20~30장",
+    goods: "필름 1롤(+10만), 빈티지디카(+10만)",
+    features: ["자연광", "빈티지", "필름옵션"],
+    outdoor: true, filmVideo: true, totalIncluded: false,
+    mood: "억지 포즈 없이 편안한 현장 분위기로 자연스러운 웃음을 끌어내는 레트로 감성 스냅",
+    extra: "스튜디오+야외 최대 2곳 조합 가능"
+  },
+  {
+    id: "08", name: "비엔토 스튜디오", eng: "VIENTO", regions: ["지방기타"], regionDetail: "강원 강릉",
+    insta: "@vientostudio_in", instaUrl: "https://www.instagram.com/vientostudio_in/",
+    type: "비토탈", typeTag: "비토탈",
+    minPrice: 125, maxPrice: 125, priceLabel: "125만 원",
+    priceDetail: "125만 원",
+    hours: 4, timeLabel: "4시간",
+    outfits: "최대 3벌",
+    files: "원본 전체 / 셀렉 수정본 30장",
+    goods: "드론 촬영 + 드론 시네마틱 영상 서비스",
+    features: ["강릉", "드론영상", "실내+야외"],
+    outdoor: true, filmVideo: true, totalIncluded: false,
+    mood: "강릉 하늘·잔디·바다 색감을 맑게 담고 드론 시네마틱 영상까지 무료로 주는 스튜디오",
+    extra: "실내 여러 컨셉 + 야외 1스팟, 악천후 시 드론 제한 가능"
+  },
+  {
+    id: "09", name: "프롬미노", eng: "FROMMINO", regions: ["지방기타"], regionDetail: "제주",
+    insta: "@fromino.s", instaUrl: "https://www.instagram.com/fromino.s",
+    type: "비토탈", typeTag: "비토탈/토탈선택",
+    minPrice: 80, maxPrice: 130, priceLabel: "80~130만+VAT",
+    priceDetail: "하프 80만+VAT / 풀 130만+VAT / 토탈 별도",
+    hours: 4, timeLabel: "2~4시간",
+    outfits: "2~4벌 (장소별 1벌)",
+    files: "원본 전체 / 리터칭 15~30장",
+    goods: "토탈 선택 시 헤메·드레스2·수트1·부케",
+    features: ["제주스냅", "실내+야외", "토탈옵션"],
+    outdoor: true, filmVideo: false, totalIncluded: false,
+    mood: "스튜디오 1곳+야외 1~3곳 조합으로 제주 변덕스러운 날씨에도 안정적인 인물·자연광 스냅",
+    extra: "별도 스튜디오 토탈(2.5h)은 야외 추가 불가·가격 문의"
+  },
+  {
+    id: "10", name: "스튜디오 노팅", eng: "NOTING", regions: ["대구"], regionDetail: "대구",
+    insta: "@studio.noting", instaUrl: "https://www.instagram.com/studio.noting/",
+    type: "비토탈", typeTag: "비토탈(기획연출)",
+    minPrice: 160, maxPrice: 160, priceLabel: "160만+VAT",
+    priceDetail: "160만 원 VAT 별도 (초상권 동의 -5만)",
+    hours: 5, timeLabel: "5시간",
+    outfits: "드레스·예복 최대 3벌",
+    files: "원본 전체 / 리터칭 20장 + 폰스냅 200장+",
+    goods: "필름1롤(30컷)+캠코더+인화15장",
+    features: ["맞춤연출", "3인팀", "필름+캠코더"],
+    outdoor: false, filmVideo: true, totalIncluded: false,
+    mood: "커튼·배경지·생화·케이크까지 직접 기획해 주는 화보 프로젝트형 프리미엄 연출 스튜디오",
+    extra: "포토+비주얼큐레이터+아이폰스냅 3인 동행"
+  },
+  {
+    id: "11", name: "오엔에이 스튜디오", eng: "ONA", regions: ["대구"], regionDetail: "대구",
+    insta: "@ona_studio_", instaUrl: "https://www.instagram.com/ona_studio_/",
+    type: "토탈", typeTag: "토탈",
+    minPrice: 290, maxPrice: 290, priceLabel: "290만 원",
+    priceDetail: "290만 원 (2027년 기준, VAT 포함)",
+    hours: 8, timeLabel: "8시간",
+    outfits: "수입드레스 2벌 + 캐주얼 1벌(지참)",
+    files: "원본 전체 / 리터칭 15장(재수정 무제한)",
+    goods: "액자 2개 + 인화 13장 (+폰스냅 100장)",
+    features: ["대구토탈", "헬퍼비없음", "깊은흑백"],
+    outdoor: false, filmVideo: false, totalIncluded: true,
+    mood: "유행 안 타는 깔끔한 배경과 깊은 흑백 무드, 재수정 무제한·헬퍼비 없는 탄탄한 대구 토탈",
+    extra: "건물 1·2·3 촬영, 헤메+헤어변형 1회 포함"
+  },
+  {
+    id: "12", name: "스튜디오 클로드", eng: "CLAUDE", regions: ["서울"], regionDetail: "서울",
+    insta: "@studio__claude", instaUrl: "https://www.instagram.com/studio__claude/",
+    type: "비토탈", typeTag: "비토탈",
+    minPrice: 180, maxPrice: 180, priceLabel: "180만 원",
+    priceDetail: "180만 원 (VAT 포함)",
+    hours: 5, timeLabel: "약 5시간",
+    outfits: "4벌 (드레스 3벌 기준)",
+    files: "원본 전체 / 리터칭 20장",
+    goods: "20P앨범 + 40×60액자 + 출력2 + 폴라2",
+    features: ["호리존정석", "실시간모니터", "클래식"],
+    outdoor: false, filmVideo: false, totalIncluded: false,
+    mood: "화이트·그레이·블랙 호리존 실내 전용, 손끝·시선까지 세밀히 잡아주는 인물중심 정석",
+    extra: "한 번에 한 팀 촬영, 리뷰 미팅·프리뷰 포함"
+  },
+  {
+    id: "13", name: "스튜디오 낙원", eng: "NAKWON", regions: ["서울"], regionDetail: "서울",
+    insta: "@nakwon.snap", instaUrl: "https://www.instagram.com/nakwon.snap/",
+    type: "비토탈", typeTag: "비토탈(스냅)",
+    minPrice: 85, maxPrice: 100, priceLabel: "85~100만 원",
+    priceDetail: "할인가 85만 / 정상 100만 (초상권미동의+5만)",
+    hours: 4, timeLabel: "4시간",
+    outfits: "제한 미기재",
+    files: "원본 전체 / 보정 20장 + 흑백 서비스",
+    goods: "데이터형",
+    features: ["가성비", "필름색감", "야외2곳가능"],
+    outdoor: true, filmVideo: false, totalIncluded: false,
+    mood: "부드러운 필름 색감과 고풍스러운 빈티지 무드, 야외 컷이 특히 예쁜 85만 원대 가성비",
+    extra: "스튜디오1+야외1 (야외2 변경 가능, 대관료 별도)"
+  },
+  {
+    id: "14", name: "논코니엘", eng: "NONCO NIEL", regions: ["서울"], regionDetail: "서울",
+    insta: "@nonco_niel", instaUrl: "https://www.instagram.com/nonco_niel/",
+    type: "비토탈", typeTag: "비토탈",
+    minPrice: 165, maxPrice: 165, priceLabel: "165만 원",
+    priceDetail: "165만 원",
+    hours: 4, timeLabel: "4시간(15시~)",
+    outfits: "4벌",
+    files: "원본+수정본 포함 (재수정 컨펌 1회)",
+    goods: "없음 (사진 퀄리티 집중)",
+    features: ["데이터집중", "정제된구도", "재수정1회"],
+    outdoor: false, filmVideo: false, totalIncluded: false,
+    mood: "앨범·액자 없이 촬영과 데이터 완성도에 집중한 세련되고 정제된 인물중심",
+    extra: "시간추가 33만, 로드촬영 22만"
+  },
+  {
+    id: "15", name: "미모 스튜디오", eng: "MIMO", regions: ["서울"], regionDetail: "서울",
+    insta: "@mimostudio.kr", instaUrl: "https://www.instagram.com/mimostudio.kr/",
+    type: "토탈", typeTag: "드레스포함(헤메별도)",
+    minPrice: 90, maxPrice: 110, priceLabel: "90~110만 원",
+    priceDetail: "SNS동의 90만 / 정상가 110만",
+    hours: 4, timeLabel: "4시간(촬영3.5)",
+    outfits: "드레스 3벌 무료 대여 + 수트 지참",
+    files: "원본 전체(3~7일) / 디테일보정 20장",
+    goods: "당일 포토테이블용 수정본 인화",
+    features: ["드레스3벌무료", "가성비", "하루한팀"],
+    outdoor: false, filmVideo: false, totalIncluded: true,
+    mood: "하루 한 팀 프라이빗 자연광 실내, 드레스 3벌 무료 대여라 드레스비 아끼기 좋은 곳",
+    extra: "헤메 미포함, 피팅 30분 포함 4시간 진행"
+  },
+  {
+    id: "16", name: "오프제", eng: "OFJE", regions: ["서울"], regionDetail: "서울",
+    insta: "@ofje__", instaUrl: "https://www.instagram.com/ofje__/",
+    type: "비토탈", typeTag: "비토탈(대관료별도)",
+    minPrice: 180, maxPrice: 190, priceLabel: "180~190만 원",
+    priceDetail: "초상권동의 180만 / 기본 190만 (대관료별도)",
+    hours: 4.5, timeLabel: "4시간 30분",
+    outfits: "3착장 (환복 2회)",
+    files: "디지털 1,500장+ / 인물보정 50장",
+    goods: "필름 7롤 스캔본 + 폴라로이드 4장",
+    features: ["필름7롤", "작가2인", "보정50장"],
+    outdoor: false, filmVideo: true, totalIncluded: false,
+    mood: "작가 2인이 디지털+필름 7롤을 함께 찍고 보정본 50장을 주는 압도적 필름 맛집",
+    extra: "헤어변형 2회 포함, 스튜디오 대관료 별도"
+  },
+  {
+    id: "17", name: "누도 스튜디오", eng: "NUDO", regions: ["지방기타"], regionDetail: "충북 청주",
+    insta: "@nudo.pic", instaUrl: "https://www.instagram.com/nudo.pic/",
+    type: "토탈", typeTag: "드레스·수트1벌포함",
+    minPrice: 195, maxPrice: 195, priceLabel: "195만 원",
+    priceDetail: "195만 원 (패키지 3-1)",
+    hours: 3, timeLabel: "3시간(헤메제외)",
+    outfits: "드레스1+수트1 무료대여 + 개인1",
+    files: "원본 / 컬러20+흑백20 (총 40장)",
+    goods: "20P앨범+액자1(+9컷액자)+인화20",
+    features: ["청주", "변형무제한", "보정40장"],
+    outdoor: false, filmVideo: false, totalIncluded: true,
+    mood: "여성 대표님 촬영, 드레스·수트 1벌 대여에 헤어변형 무제한·보정 40장까지 알찬 구성",
+    extra: "드레스 셀렉 및 피팅 시간 포함 3시간"
+  },
+  {
+    id: "18", name: "스튜디오 클레브", eng: "CLEVE", regions: ["서울"], regionDetail: "서울(강남)",
+    insta: "@cleve_studio", instaUrl: "https://www.instagram.com/cleve_studio/",
+    type: "비토탈", typeTag: "비토탈",
+    minPrice: 199, maxPrice: 209, priceLabel: "199~209만 원",
+    priceDetail: "비수기(12·7·8월) 199만 / 정규 209만",
+    hours: 5, timeLabel: "5시간",
+    outfits: "의상 4벌",
+    files: "원본 전체 / 보정 20장",
+    goods: "20P 앨범 1권 + 20R 액자 1개",
+    features: ["강남", "감정중심", "비수기할인"],
+    outdoor: false, filmVideo: false, totalIncluded: false,
+    mood: "‘인물보다 관계, 포즈보다 감정’ 슬로건처럼 웃음과 눈빛 타이밍이 자연스러운 곳",
+    extra: "10시/14시30분 시작, 메인작가 1명"
+  },
+  {
+    id: "19", name: "스튜디오 크러쉬온유", eng: "CRUSH ON YOU", regions: ["서울"], regionDetail: "서울",
+    insta: "@always.crushonyou", instaUrl: "https://www.instagram.com/always.crushonyou/",
+    type: "비토탈", typeTag: "비토탈(변형포함)",
+    minPrice: 190, maxPrice: 190, priceLabel: "190만 원",
+    priceDetail: "190만 원 (VAT 포함, 대여비 포함)",
+    hours: 5, timeLabel: "5시간",
+    outfits: "드레스·정장 최대 3벌",
+    files: "원본+필름스캔 / 보정25+필름5",
+    goods: "필름 2롤(72컷) + 폴라로이드 10컷",
+    features: ["필름2롤", "변형무제한", "깊은톤"],
+    outdoor: true, filmVideo: true, totalIncluded: false,
+    mood: "차분하고 깊이감 있는 영화 같은 색감, 대여비+헤어변형 무제한+필름 2롤까지 알찬 구성",
+    extra: "실내 5h 또는 실내 4h+야외 1h 선택 가능"
+  },
+  {
+    id: "20", name: "사뭇", eng: "4MOOT", regions: ["서울"], regionDetail: "서울",
+    insta: "@_4moot", instaUrl: "https://www.instagram.com/_4moot/",
+    type: "비토탈", typeTag: "비토탈(스냅)",
+    minPrice: 55, maxPrice: 55, priceLabel: "55만 원",
+    priceDetail: "55만 원 (VAT 포함)",
+    hours: 2.5, timeLabel: "2~3시간",
+    outfits: "최대 2벌",
+    files: "원본 전체 / 색감·피부 보정 20장",
+    goods: "필름 사진 30장 포함",
+    features: ["초가성비", "디지털+필름", "잔잔한감정"],
+    outdoor: true, filmVideo: false, totalIncluded: false,
+    mood: "55만 원대에 디지털+필름 30장까지 담아주는 잔잔한 감성 스냅",
+    extra: "장소 1~2곳, 시간대 빛 고려한 자연스러운 연출"
+  }
+];
+
+let savedRegion = sessionStorage.getItem("sc_region") || "all";
+if (savedRegion === "기타") savedRegion = "all";
+
+let state = {
+  region: savedRegion,
+  type: sessionStorage.getItem("sc_type") || "all",
+  sort: sessionStorage.getItem("sc_sort") || "default",
+  view: sessionStorage.getItem("sc_view") || "table",
+  onlyFav: sessionStorage.getItem("sc_onlyFav") === "1",
+  query: ""
+};
+
+function getFav(id) { return localStorage.getItem("studio_fav_" + id) === "1"; }
+function setFav(id, val) {
+  if (val) localStorage.setItem("studio_fav_" + id, "1");
+  else localStorage.removeItem("studio_fav_" + id);
+}
+function getStatus(id) { return localStorage.getItem("studio_status_" + id) || ""; }
+function setStatus(id, val) {
+  if (val) localStorage.setItem("studio_status_" + id, val);
+  else localStorage.removeItem("studio_status_" + id);
+}
+function getNote(id) { return localStorage.getItem("studio_note_" + id) || ""; }
+function setNote(id, val) {
+  if (val.trim()) localStorage.setItem("studio_note_" + id, val);
+  else localStorage.removeItem("studio_note_" + id);
+}
+
+function countFavs() {
+  return STUDIOS.filter(s => getFav(s.id)).length;
+}
+
+function getFiltered() {
+  const q = state.query.trim().toLowerCase();
+  let list = STUDIOS.filter(s => {
+    if (state.onlyFav && !getFav(s.id)) return false;
+    if (state.region !== "all" && !s.regions.includes(state.region)) return false;
+    if (state.type === "토탈" && !s.totalIncluded) return false;
+    if (state.type === "비토탈" && s.totalIncluded) return false;
+    if (state.type === "야외" && !s.outdoor) return false;
+    if (state.type === "필름영상" && !s.filmVideo) return false;
+    if (q) {
+      const hay = [s.name, s.eng, s.regionDetail, s.insta, s.typeTag, s.priceDetail, s.mood, s.extra, s.goods, s.features.join(" ")].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (state.sort === "priceAsc") list = [...list].sort((a, b) => a.minPrice - b.minPrice);
+  else if (state.sort === "priceDesc") list = [...list].sort((a, b) => b.minPrice - a.minPrice);
+  else if (state.sort === "timeDesc") list = [...list].sort((a, b) => b.hours - a.hours);
+
+  return list;
+}
+
+function typeBadgeClass(s) {
+  if (s.totalIncluded) return "badge badge-total";
+  if (s.filmVideo) return "badge badge-film";
+  return "badge badge-non";
+}
+
+function renderLink(s) {
+  return `<a href="${s.instaUrl}" class="insta-link">${s.insta} ↗</a>`;
+}
+
+function render() {
+  const list = getFiltered();
+  const visibleIds = new Set(list.map(s => s.id));
+  document.getElementById("countPill").textContent = list.length === 20 ? "총 20곳" : `${list.length} / 20곳`;
+  document.getElementById("favCount").textContent = countFavs();
+  document.getElementById("favFilterBtn").classList.toggle("active", state.onlyFav);
+  document.getElementById("hintBar").style.display = state.view === "table" ? "block" : "none";
+
+  const emptyEl = document.getElementById("emptyState");
+  const tableWrap = document.getElementById("tableWrap");
+  const cardsGrid = document.getElementById("cardsGrid");
+  const tbody = document.getElementById("studioTbody");
+
+  if (!list.length) {
+    emptyEl.style.display = "block";
+    tableWrap.style.display = "none";
+    cardsGrid.style.display = "none";
+    return;
+  }
+
+  emptyEl.style.display = "none";
+  tableWrap.style.display = state.view === "table" ? "block" : "none";
+  cardsGrid.style.display = state.view === "cards" ? "grid" : "none";
+
+  STUDIOS.forEach(s => {
+    const fav = getFav(s.id);
+    const st = getStatus(s.id);
+    const note = getNote(s.id);
+    document.querySelectorAll(`[data-fav="${s.id}"]`).forEach(btn => {
+      btn.classList.toggle("on", fav);
+      btn.textContent = fav ? "★" : "☆";
+    });
+    document.querySelectorAll(`[data-status-badge="${s.id}"]`).forEach(el => {
+      if (st) { el.textContent = st; el.style.display = "inline-block"; }
+      else { el.style.display = "none"; }
+    });
+    const nk = document.querySelector(`[data-note-k="${s.id}"]`);
+    const nv = document.querySelector(`[data-note-v="${s.id}"]`);
+    if (nk && nv) {
+      if (note) { nk.style.display = "inline"; nv.style.display = "inline"; nv.textContent = note; }
+      else { nk.style.display = "none"; nv.style.display = "none"; }
+    }
+  });
+
+  const orderedIds = list.map(s => s.id);
+  const hiddenIds = STUDIOS.filter(s => !visibleIds.has(s.id)).map(s => s.id);
+
+  orderedIds.forEach(id => {
+    const tr = tbody.querySelector(`tr[data-id="${id}"]`);
+    if (tr) { tr.style.display = ""; tbody.appendChild(tr); }
+    const card = cardsGrid.querySelector(`.s-card[data-id="${id}"]`);
+    if (card) { card.style.display = ""; cardsGrid.appendChild(card); }
+  });
+
+  hiddenIds.forEach(id => {
+    const tr = tbody.querySelector(`tr[data-id="${id}"]`);
+    if (tr) tr.style.display = "none";
+    const card = cardsGrid.querySelector(`.s-card[data-id="${id}"]`);
+    if (card) card.style.display = "none";
+  });
+}
+
+document.querySelectorAll("[data-fav]").forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const id = btn.getAttribute("data-fav");
+    setFav(id, !getFav(id));
+    render();
+  });
+});
+
+document.querySelectorAll("#studioTbody tr[data-id], #cardsGrid .s-card[data-id]").forEach(el => {
+  el.addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    openModal(el.getAttribute("data-id"));
+  });
+});
+
+function openModal(id) {
+  const s = STUDIOS.find(x => x.id === id);
+  if (!s) return;
+  document.getElementById("mTitle").textContent = `${s.id}. ${s.name} (${s.eng})`;
+  document.getElementById("mSub").textContent = `${s.regionDetail} · ${s.typeTag}`;
+  document.querySelectorAll("[data-modal-link]").forEach(a => {
+    a.style.display = a.getAttribute("data-modal-link") === id ? "inline-flex" : "none";
+  });
+
+  const curStatus = getStatus(s.id);
+  const curNote = getNote(s.id);
+  const statuses = ["", "1순위 후보", "문의 예정", "문의 완료", "패스"];
+
+  document.getElementById("mBody").innerHTML = `
+    <div class="detail-box">
+      <div class="detail-row"><span class="dk">견적</span><span class="dv"><strong>${s.priceLabel}</strong><br><span style="color:var(--text-muted);font-size:12.5px;">${s.priceDetail}</span></span></div>
+      <div class="detail-row"><span class="dk">촬영 시간</span><span class="dv">${s.timeLabel}</span></div>
+      <div class="detail-row"><span class="dk">의상</span><span class="dv">${s.outfits}</span></div>
+      <div class="detail-row"><span class="dk">원본·보정</span><span class="dv">${s.files}</span></div>
+      <div class="detail-row"><span class="dk">제공·특전</span><span class="dv">${s.goods}</span></div>
+      <div class="detail-row"><span class="dk">추가 참고</span><span class="dv">${s.extra}</span></div>
+    </div>
+
+    <div>
+      <div style="font-weight:700;margin-bottom:5px;">분위기</div>
+      <div style="color:var(--text-muted);">${s.mood}</div>
+    </div>
+
+    <div>
+      <div style="font-weight:700;margin-bottom:6px;">진행 상태</div>
+      <div class="status-picker" id="mStatuses">
+        ${statuses.map(st => `<button type="button" class="status-btn ${curStatus === st ? "active" : ""}" data-st="${st}">${st || "미정"}</button>`).join("")}
+      </div>
+    </div>
+
+    <div>
+      <div style="font-weight:700;margin-bottom:6px;">내 메모</div>
+      <textarea class="note-input" id="mNote" placeholder="인스타 후기 느낌, 예약 가능일, 추가 비용 등 메모를 남기세요">${curNote}</textarea>
+    </div>
+  `;
+
+  document.querySelectorAll("#mStatuses .status-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.getAttribute("data-st");
+      setStatus(s.id, val);
+      document.querySelectorAll("#mStatuses .status-btn").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+  });
+
+  document.getElementById("mNote").addEventListener("input", e => {
+    setNote(s.id, e.target.value);
+    render();
+  });
+
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+
+document.getElementById("mClose").addEventListener("click", () => {
+  document.getElementById("modalBackdrop").classList.remove("open");
+});
+document.getElementById("modalBackdrop").addEventListener("click", e => {
+  if (e.target.id === "modalBackdrop") e.target.classList.remove("open");
+});
+
+document.querySelectorAll("#regionFilters .chip").forEach(btn => {
+  btn.classList.toggle("active", btn.getAttribute("data-region") === state.region);
+  btn.addEventListener("click", () => {
+    state.region = btn.getAttribute("data-region");
+    sessionStorage.setItem("sc_region", state.region);
+    document.querySelectorAll("#regionFilters .chip").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+});
+
+document.querySelectorAll("#typeFilters .chip").forEach(btn => {
+  btn.classList.toggle("active", btn.getAttribute("data-type") === state.type);
+  btn.addEventListener("click", () => {
+    state.type = btn.getAttribute("data-type");
+    sessionStorage.setItem("sc_type", state.type);
+    document.querySelectorAll("#typeFilters .chip").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+});
+
+const sortEl = document.getElementById("sortSelect");
+sortEl.value = state.sort;
+sortEl.addEventListener("change", () => {
+  state.sort = sortEl.value;
+  sessionStorage.setItem("sc_sort", state.sort);
+  render();
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.query = e.target.value;
+  render();
+});
+
+document.getElementById("favFilterBtn").addEventListener("click", () => {
+  state.onlyFav = !state.onlyFav;
+  sessionStorage.setItem("sc_onlyFav", state.onlyFav ? "1" : "0");
+  render();
+});
+
+function syncViewBtns() {
+  document.getElementById("btnTable").classList.toggle("active", state.view === "table");
+  document.getElementById("btnCards").classList.toggle("active", state.view === "cards");
+}
+syncViewBtns();
+
+document.getElementById("btnTable").addEventListener("click", () => {
+  state.view = "table";
+  sessionStorage.setItem("sc_view", "table");
+  syncViewBtns();
+  render();
+});
+document.getElementById("btnCards").addEventListener("click", () => {
+  state.view = "cards";
+  sessionStorage.setItem("sc_view", "cards");
+  syncViewBtns();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
